@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISTEC | Consultoría y Capacitación en Seguridad Integral</title>
+    
+    <link rel="icon" type="image/svg+xml" href="resources/sistec-favicon.svg">
+    <link rel="icon" type="image/png" href="resources/sistec-favicon_500x500.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <style>
+        /* Definición de colores personalizados usando la paleta de SISTEC */
+        :root {
+            --color-primary-red: #E00709;
+            --color-secondary-gray: #455a64;
+            --color-light-gray: #CCCCCC;
+            --color-dark: #000000;
+            --color-white: #FFFFFF;
+        }
+
+        /* Configuración global */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--color-dark);
+            scroll-behavior: smooth;
+            background-color: var(--color-white);
+        }
+
+        /* Estilos para la navegación fija */
+        .header-fixed {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Estilo para los botones principales (Red) */
+        .btn-primary {
+            background-color: var(--color-primary-red);
+            color: var(--color-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-primary:hover {
+            background-color: #c40608; /* Un rojo un poco más oscuro */
+        }
+        
+        /* Efecto hover moderno para tarjetas */
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Clases de utilidad para los colores de la paleta */
+        .text-primary-red { color: var(--color-primary-red); }
+        .bg-primary-red { background-color: var(--color-primary-red); }
+        .bg-secondary-gray { background-color: var(--color-secondary-gray); }
+        .border-light-gray { border-color: var(--color-light-gray); }
+
+        /* Estilo para la barra de navegación móvil abierta */
+        .mobile-nav-open {
+            max-height: 500px;
+            opacity: 1;
+            padding-top: 1rem;
+        }
+
+        /* ESTILOS ADICIONALES PARA MODALES Y TABS CON TAILWIND */
+        .modal {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        .modal.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .modal-content {
+            transform: translateY(-50px);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal:not(.hidden) .modal-content {
+            transform: translateY(0);
+        }
+        .tab-content.hidden {
+            display: none;
+        }
+        /* Estilo para la línea de la pestaña activa */
+        .tab.active {
+            border-bottom: 3px solid var(--color-primary-red);
+            color: var(--color-primary-red);
+        }
+    </style>
+</head>
+<body id="top">
+
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300 header-fixed">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="#inicio" class="text-2xl font-black tracking-wider text-secondary-gray flex items-center">
+                        SISTEC <span class="text-primary-red ml-1 text-4xl">.</span>
+                    </a>
+                </div>
+
+                <nav class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 text-sm font-medium">
+                        <a href="#inicio" class="text-secondary-gray hover:text-primary-red transition duration-150">Inicio</a>
+                        <a href="#nosotros" class="text-secondary-gray hover:text-primary-red transition duration-150">Nosotros</a>
+                        <a href="#soluciones" class="text-secondary-gray hover:text-primary-red transition duration-150">Soluciones</a>
+                        <a href="#proyectos" class="text-secondary-gray hover:text-primary-red transition duration-150">Proyectos</a>
+                        <a href="#contacto" class="btn-primary">Contacto</a>
+                    </div>
+                </nav>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-secondary-gray hover:text-primary-red focus:outline-none">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" class="md:hidden max-h-0 opacity-0 overflow-hidden transition-all duration-300 bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-secondary-gray font-medium">
+                <a href="#inicio" class="block rounded-md px-3 py-2 hover:bg-light-gray transition duration-150" onclick="document.getElementById('mobile-menu-button').click()">Inicio</a>
+                <a href="#nosotros" class="block rounded-md px-3 py-2 hover:bg-light-gray transition duration-150" onclick="document.getElementById('mobile-menu-button').click()">Nosotros</a>
+                <a href="#soluciones" class="block rounded-md px-3 py-2 hover:bg-light-gray transition duration-150" onclick="document.getElementById('mobile-menu-button').click()">Soluciones</a>
+                <a href="#proyectos" class="block rounded-md px-3 py-2 hover:bg-light-gray transition duration-150" onclick="document.getElementById('mobile-menu-button').click()">Proyectos</a>
+                <a href="#contacto" class="block rounded-md px-3 py-2 bg-primary-red text-white text-center mt-2 transition duration-150" onclick="document.getElementById('mobile-menu-button').click()">Contacto</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="pt-16 bg-secondary-gray/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 flex flex-col lg:flex-row items-center justify-between">
+                <div class="lg:w-1/2 text-center lg:text-left mb-10 lg:mb-0">
+                    <span class="text-sm font-semibold tracking-wider uppercase text-primary-red block mb-3">SISTEC | Tu Socio Estratégico</span>
+                    <h1 class="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+                        Excelencia en <span class="text-primary-red">Seguridad Integral</span> y <span class="text-primary-red">Salud Laboral</span>
+                    </h1>
+                    <p class="text-lg text-secondary-gray mb-8 max-w-lg mx-auto lg:mx-0">
+                        Consultoría, Asesoría y Capacitación experta para transformar la gestión de riesgos en una ventaja competitiva sostenible.
+                    </p>
+                    <a href="#soluciones" class="btn-primary text-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-[1.02]">
+                        Descubre Nuestras Soluciones
+                    </a>
+                </div>
+                
+                <div class="lg:w-1/2 flex justify-center lg:justify-end">
+                    <img src="resources/logo-sin-texto-sistec_500x500.png"
+                         alt="Logo SISTEC - Consultoría y Seguridad Integral"
+                         class="w-64 h-64 md:w-80 md:h-80 rounded-full object-cover shadow-2xl transition duration-300 transform hover:scale-105"
+                         onerror="this.onerror=null; this.src='https://placehold.co/500x500/E00709/FFFFFF?text=SISTEC+Logo'; this.classList.remove('rounded-full', 'object-cover')"
+                    >
+                </div>
+            </div>
+        </section>
+
+        <section id="nosotros" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-secondary-gray text-center mb-4">Nosotros</h2>
+                <div class="w-24 h-1 bg-primary-red mx-auto rounded mb-16"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+                    <div class="lg:pr-10">
+                        <h3 class="text-3xl font-bold text-dark mb-4 border-b-2 border-primary-red/50 pb-2">12 años de compromiso con nuestros clientes</h3>
+                        <p class="text-lg text-secondary-gray mb-6">
+                            En SISTEC, llevamos más de **12 años comprometidos con la excelencia** en la consultoría, asesoría y capacitación en seguridad y salud laboral. Nuestra pasión por crear entornos laborales seguros y saludables nos ha llevado a ser un referente en el sector, colaborando con una diversidad de empresas que buscan no solo cumplir con las normativas vigentes, sino también fomentar una cultura proactiva en el cuidado del bienestar de sus trabajadores.
+                        </p>
+                        <h3 class="text-3xl font-bold text-dark mb-4 border-b-2 border-primary-red/50 pb-2">Trayectoria de con Experiencia</h3>
+                        <p class="text-lg text-secondary-gray">
+                            Desde el inicio de nuestra trayectoria, hemos entendido que cada organización es única y, por lo tanto, cada solución debe adaptarse a sus necesidades específicas. Por ello, trabajamos de la mano con nuestros clientes, integrando propuestas innovadoras que van más allá de los enfoques tradicionales. Nuestras estrategias no solo se basan en la experiencia acumulada a lo largo de los años, sino que también incorporan las últimas tecnologías y tendencias en seguridad y salud laboral.
+                        </p>
+                    </div>
+                    <div class="bg-secondary-gray/10 p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold text-primary-red mb-4 flex items-center"><i data-lucide="users-2" class="mr-2 w-6 h-6"></i> Nuestro TEAM</h3>
+                        <p class="text-lg text-secondary-gray mb-6">
+                            El equipo de SISTEC está compuesto por **expertos multidisciplinarios apasionados** por su labor. Nos esforzamos por mantenernos a la vanguardia, actualizándose constantemente en mejores prácticas y herramientas que garantizan la calidad y efectividad de nuestras intervenciones. Esto nos permite ofrecer alternativas únicas que respondan de manera eficaz a los desafíos específicos de cada cliente.
+                        </p>
+
+                        <h3 class="text-2xl font-bold text-primary-red mb-4 flex items-center"><i data-lucide="trending-up" class="mr-2 w-6 h-6"></i> Metodología que garantiza eficacia</h3>
+                        <p class="text-lg text-secondary-gray">
+                            Además, nuestra metodología abarca un **enfoque integral**, ya que creemos firmemente que la seguridad y salud en el trabajo son pilares fundamentales para el desarrollo sostenible de cualquier organización. Nos enorgullece poder brindar no solo soluciones, sino también capacitación continua, que empodera a los equipos y promueve un entorno laboral donde todos se sientan valorados y protegidos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20 text-center">
+                    <div class="p-8 border-2 border-primary-red/20 rounded-xl shadow-md">
+                        <h4 class="text-2xl font-extrabold text-primary-red mb-4 flex items-center justify-center"><i data-lucide="target" class="mr-2 w-6 h-6"></i> Nuestra Misión</h4>
+                        <p class="text-secondary-gray">
+                            Nuestra misión es proporcionar soluciones personalizadas que aseguren la efectividad y el éxito en la gestión de riesgos de nuestros clientes. Nos comprometemos a ser un socio estratégico en su labor, acompañándolos en cada paso del camino. A través de nuestra dedicación y experticia, buscamos integrarnos en sus equipos, contribuyendo al logro de sus objetivos y al fortalecimiento de su capacidad para enfrentar desafíos en un entorno dinámico.
+                        </p>
+                    </div>
+                    <div class="p-8 border-2 border-primary-red/20 rounded-xl shadow-md">
+                        <h4 class="text-2xl font-extrabold text-primary-red mb-4 flex items-center justify-center"><i data-lucide="eye" class="mr-2 w-6 h-6"></i> Nuestra Visión</h4>
+                        <p class="text-secondary-gray">
+                            Aspiramos a convertirnos en la empresa líder por excelencia en el ámbito de la consultoría, asesoría y capacitación en Seguridad Industrial, Salud Laboral, Protección Civil y Medio Ambiente. Nos comprometemos a ofrecer soluciones integrales que garanticen el bienestar y la seguridad de nuestros clientes, promoviendo una cultura de prevención y responsabilidad social. Creemos firmemente en la importancia de formar alianzas estratégicas con nuestras partes interesadas y en crear un impacto positivo en la comunidad. Nuestra visión se fundamenta en la innovación y la mejora continua, buscando siempre superar las expectativas y contribuir al desarrollo sostenible. Juntos, forjaremos un futuro más seguro y resiliente para todos.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-secondary-gray p-10 rounded-xl">
+                    <h4 class="text-3xl font-extrabold text-white text-center mb-8">Nuestros Valores</h4>
+                    <p class="text-white/80 text-center mb-10 max-w-3xl mx-auto">
+                        En el corazón de nuestra organización, los valores fundamentales que guiamos día a día son la brújula que nos orienta hacia el éxito y la excelencia. Estos principios no solo delinean la cultura de nuestra empresa, sino que también reflejan nuestro compromiso con nuestros colaboradores, clientes y la sociedad en general.
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="p-6 bg-white rounded-lg shadow-xl card-hover">
+                            <h5 class="text-xl font-bold text-primary-red mb-3 flex items-center"><i data-lucide="check-circle" class="mr-2 w-5 h-5"></i> Responsabilidad</h5>
+                            <p class="text-secondary-gray text-sm">
+                                Es el primer pilar sobre el cual construimos nuestras relaciones. Cada miembro de nuestro equipo asume la responsabilidad de sus acciones, conscientes de que cada decisión impacta en el entorno que nos rodea. Nos comprometemos a actuar con integridad, reconociendo que nuestras elecciones pueden influir en el bienestar de nuestros compañeros y de la comunidad.
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-xl card-hover">
+                            <h5 class="text-xl font-bold text-primary-red mb-3 flex items-center"><i data-lucide="handshake" class="mr-2 w-5 h-5"></i> Compromiso</h5>
+                            <p class="text-secondary-gray text-sm">
+                                Es otro valor esencial que permea todas nuestras actividades. No solo nos comprometemos a cumplir con nuestras obligaciones, sino que también buscamos superar las expectativas. Cada proyecto es una oportunidad para demostrar nuestra dedicación y pasión por lo que hacemos, reflejando así el deseo constante de ofrecer un servicio de calidad superior.
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-xl card-hover">
+                            <h5 class="text-xl font-bold text-primary-red mb-3 flex items-center"><i data-lucide="lightbulb" class="mr-2 w-5 h-5"></i> Innovación</h5>
+                            <p class="text-secondary-gray text-sm">
+                                Se erige como un motor que impulsa nuestro crecimiento. Fomentamos un ambiente donde las ideas frescas son bienvenidas y promovemos una mentalidad abierta que desafía el status quo. Creemos firmemente que sólo a través de la innovación constante podemos adaptarnos a un mundo en continuo cambio y satisfacer las necesidades de nuestros clientes de manera efectiva.
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-xl card-hover">
+                            <h5 class="text-xl font-bold text-primary-red mb-3 flex items-center"><i data-lucide="shield" class="mr-2 w-5 h-5"></i> Integridad</h5>
+                            <p class="text-secondary-gray text-sm">
+                                Es un principio inquebrantable en nuestras operaciones. Nos esforzamos por actuar con honestidad y transparencia, estableciendo relaciones basadas en la confianza mutua. Este enfoque no solo fortalece nuestro equipo interno, sino que también genera un clima propicio para establecer lazos duraderos con nuestros socios comerciales.
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-xl card-hover">
+                            <h5 class="text-xl font-bold text-primary-red mb-3 flex items-center"><i data-lucide="users" class="mr-2 w-5 h-5"></i> Trabajo en Equipo</h5>
+                            <p class="text-secondary-gray text-sm">
+                                Es fundamental para alcanzar nuestras metas colectivas. Sabemos que el éxito no es el resultado del esfuerzo individual, sino una sinergia entre las habilidades y talentos de cada uno de nuestros colaboradores. Fomentamos un espíritu de colaboración, donde cada voz es escuchada y cada contribución es valorada, creando así un entorno de apoyo y cohesión.
+                            </p>
+                        </div>
+                        <div class="p-6 bg-white rounded-lg shadow-xl card-hover">
+                            <h5 class="text-xl font-bold text-primary-red mb-3 flex items-center"><i data-lucide="heart" class="mr-2 w-5 h-5"></i> Respeto</h5>
+                            <p class="text-secondary-gray text-sm">
+                                Es el hilo conductor que une todos nuestros valores. Promovemos un ambiente inclusivo y diverso, donde todas las personas son valoradas y tratadas con dignidad. Creemos que el respeto es esencial para construir relaciones sólidas y duraderas, tanto dentro como fuera de nuestra organización.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="soluciones" class="py-20 bg-secondary-gray/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-secondary-gray text-center mb-4">Soluciones Integrales</h2>
+                <div class="w-24 h-1 bg-primary-red mx-auto rounded mb-16"></div>
+
+                <p class="text-xl text-center text-secondary-gray max-w-4xl mx-auto mb-12">
+                    Ofrecemos un amplio portafolio de soluciones integrales diseñado para elevar los estándares de seguridad y salud en el entorno laboral de su organización. Nuestros servicios están dirigidos a todo tipo de empresas, sin importar su industria, tamaño o complejidad operativa, ya que garantizamos la plena conformidad normativa y la prevención de riesgos.
+                    <br><span class="block mt-4 font-semibold text-dark">Armonía Operativa:</span> Nuestra metodología privilegia la armonía esencial entre la continuidad de operaciones y procesos productivos con una gestión de riesgos sólida y proactiva.
+                </p>
+
+                <h3 class="text-3xl font-bold text-secondary-gray text-center mb-12 flex items-center justify-center">
+                    <i data-lucide="shield" class="w-6 h-6 mr-3 text-primary-red"></i> Nuestros Servicios Especializados por Área
+                </h3>
+                
+                <div class="space-y-12">
+                    
+                    <div class="bg-primary-red/5 p-8 rounded-xl shadow-lg border-t-4 border-primary-red/80">
+                        <h4 class="text-2xl font-extrabold text-secondary-gray mb-6 flex items-center"><i data-lucide="graduation-cap" class="mr-3 w-6 h-6 text-primary-red"></i> Formación y Capacitación Especializada</h4>
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+                            <div class="lg:col-span-2">
+                                <p class="text-lg text-secondary-gray mb-4">Transformamos el conocimiento en acción. Ofrecemos programas de capacitación y entrenamiento acreditados que cumplen con las NOMs y elevan las competencias de su personal en áreas críticas como trabajos en altura, espacios confinados, LOTO, y riesgos psicosociales.</p>
+                                
+                                <button type="button" data-modal-target="catalogoModal" class="open-modal btn-primary text-md font-bold shadow-md hover:shadow-lg mt-4">
+                                    Ver Catálogo y Certificación
+                                </button>
+                                
+                                <div class="mt-8 p-4 bg-white rounded-lg shadow-inner border-l-4 border-secondary-gray/50">
+                                    <h5 class="font-bold text-secondary-gray mb-2">Video de Interés</h5>
+                                    <div class="w-full" style="max-width: 345px;">
+                                        <iframe src="https://assets.pinterest.com/ext/embed.html?id=224617100159768919" height="295" width="100%" frameborder="0" scrolling="no" style="min-width: 250px;"></iframe>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="lg:col-span-1 flex justify-center">
+                                <img src="resources/capacitacion-industrial-860x645.jpg" 
+                                     alt="Capacitación Industrial de Seguridad" 
+                                     class="rounded-xl shadow-2xl w-full max-w-sm object-cover" 
+                                     style="max-height: 300px;">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary-red/80">
+                        <h4 class="text-2xl font-extrabold text-secondary-gray mb-6 flex items-center"><i data-lucide="factory" class="mr-3 w-6 h-6 text-primary-red"></i> 1. Seguridad Industrial</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Consultoría</h5>
+                                <p class="text-sm text-secondary-gray">Llevamos a cabo el **diagnóstico, diseño e implementación de sistemas de gestión de seguridad** de vanguardia, planes de prevención y auditorías de cumplimiento normativo (NOMs y estándares internacionales). Nuestro servicio garantiza la estructuración de procesos robustos para la identificación, evaluación y control de riesgos críticos.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Asesoría</h5>
+                                <p class="text-sm text-secondary-gray">Proveemos **soporte técnico especializado y acompañamiento continuo** para la operación diaria, resolución de hallazgos de inspección y optimización de programas de seguridad (ej. LOTO, trabajos de alto riesgo). Aseguramos que las políticas y procedimientos se mantengan actualizados y sean efectivos en la práctica.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Capacitación</h5>
+                                <p class="text-sm text-secondary-gray">Desarrollamos e impartimos programas de **formación técnica y práctica** en todas las disciplinas de seguridad operativa. Nuestro enfoque es generar competencias sólidas en el personal para el manejo seguro de equipos, la prevención de accidentes y el desarrollo de una cultura de cero daños.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary-red/80">
+                        <h4 class="text-2xl font-extrabold text-secondary-gray mb-6 flex items-center"><i data-lucide="briefcase-medical" class="mr-3 w-6 h-6 text-primary-red"></i> 2. Salud Laboral</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Consultoría</h5>
+                                <p class="text-sm text-secondary-gray">Realizamos el **diagnóstico y diseño de estrategias integrales** enfocadas en la prevención de enfermedades y el bienestar de los colaboradores. Esto incluye la evaluación de factores ambientales (higiene industrial) y la implementación de programas que promueven un entorno de trabajo saludable y productivo.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Asesoría</h5>
+                                <p class="text-sm text-secondary-gray">Ofrecemos **guía experta** para el establecimiento y operación de Comisiones de Seguridad e Higiene, la implementación de programas de vigilancia a la salud y el manejo de los riesgos ergonómicos y psicosociales en el entorno laboral.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Capacitación</h5>
+                                <p class="text-sm text-secondary-gray">Impartimos cursos y talleres centrados en la **promoción de la salud**, la prevención de trastornos musculoesqueléticos (ergonomía) y el manejo de los riesgos psicosociales. Buscamos empoderar a los empleados para que sean activos en el cuidado de su propia salud y la de sus compañeros.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary-red/80">
+                        <h4 class="text-2xl font-extrabold text-secondary-gray mb-6 flex items-center"><i data-lucide="siren" class="mr-3 w-6 h-6 text-primary-red"></i> 3. Protección Civil</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Consultoría</h5>
+                                <p class="text-sm text-secondary-gray">Nos encargamos de la **elaboración, validación e implementación de Programas Internos de Protección Civil** conforme a la normatividad local. Diseñamos planes estratégicos para la gestión de emergencias, continuidad de negocios y recuperación ante desastres.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Asesoría</h5>
+                                <p class="text-sm text-secondary-gray">Brindamos **asistencia técnica** durante la realización y evaluación de simulacros, la conformación y entrenamiento de las brigadas internas, y el cumplimiento de trámites ante las autoridades competentes.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Capacitación</h5>
+                                <p class="text-sm text-secondary-gray">Formamos a su **Unidad Interna de Protección Civil y Brigadas** en técnicas esenciales de primeros auxilios, combate y prevención de incendios, búsqueda y rescate, asegurando una respuesta coordinada y eficaz ante cualquier emergencia.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-primary-red/80">
+                        <h4 class="text-2xl font-extrabold text-secondary-gray mb-6 flex items-center"><i data-lucide="leaf" class="mr-3 w-6 h-6 text-primary-red"></i> 4. Medio Ambiente</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Consultoría</h5>
+                                <p class="text-sm text-secondary-gray">Desarrollamos e implementamos **Sistemas de Gestión Ambiental** (SGA) y llevamos a cabo la identificación y evaluación de aspectos e impactos ambientales, asegurando que sus procesos productivos sean sostenibles y responsables.</p>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Asesoría</h5>
+                                <p class="text-sm text-secondary-gray">Proporcionamos **soporte experto** para el cumplimiento de la legislación ambiental aplicable a su industria, la gestión integral de residuos peligrosos y no peligrosos, y la obtención de permisos y licencias ambientales.</p>
+                                <div class="mt-4 flex flex-wrap gap-2 justify-center">
+                                    <img src="resources/gestion-residuos_736x736.png" alt="Gestión de Residuos" class="w-16 h-16 rounded object-cover shadow">
+                                </div>
+                            </div>
+                            <div class="p-5 bg-secondary-gray/5 rounded-lg border-l-4 border-primary-red">
+                                <h5 class="font-bold text-lg text-primary-red mb-2">Capacitación</h5>
+                                <p class="text-sm text-secondary-gray">Impartimos programas de **sensibilización y formación técnica** en temas de manejo de residuos, uso eficiente de recursos y el impacto de la legislación ambiental en las operaciones diarias de la empresa.</p>
+                                <div class="mt-4 flex flex-wrap gap-2 justify-center">
+                                    <img src="resources/extintor_736x736.jpg" alt="Extintor de Incendios" class="w-16 h-16 rounded object-cover shadow">
+                                    <img src="resources/guantes-industriales_1070x698.png" alt="Guantes Industriales" class="w-16 h-16 rounded object-cover shadow">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-16 pt-8 border-t border-light-gray">
+                    <h4 class="text-2xl font-bold text-secondary-gray mb-4">Productos y Soluciones Específicas</h4>
+                    <button type="button" data-modal-target="cotizacionModal" class="open-modal btn-primary text-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-[1.02] mr-4 mb-3">
+                        Cotizar Productos/Servicios
+                    </button>
+                    <a href="https://drive.google.com/uc?export=download&id=10-69at-F63WRnn_qCwGEoLeby3dEOM1w" target="_blank" class="btn-primary bg-secondary-gray hover:bg-secondary-gray/80 text-lg font-bold shadow-lg hover:shadow-xl transform hover:scale-[1.02] mb-3">
+                        Descargar Catálogo de Productos y Servicios
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-secondary-gray text-center mb-4">Proyectos</h2>
+                <div class="w-24 h-1 bg-primary-red mx-auto rounded mb-16"></div>
+
+                <div class="text-center max-w-4xl mx-auto mb-16">
+                    <h3 class="text-3xl font-bold text-dark mb-4 flex items-center justify-center"><i data-lucide="globe" class="mr-3 w-6 h-6 text-primary-red"></i> Proyectos y Experiencia</h3>
+                    <p class="text-xl text-secondary-gray mb-6">
+                        A lo largo de nuestra trayectoria, hemos tenido el privilegio de participar en una **amplia y diversa gama de proyectos de consultoría** en Seguridad y Salud Laboral, Protección Civil y Medio Ambiente.
+                    </p>
+                    <p class="text-lg text-secondary-gray font-medium">
+                        Nuestra experiencia abarca **todo tipo de empresas**, desde PyMEs hasta grandes corporativos, en un **extenso abanico de industrias**. En cada desafío, nuestro compromiso ha sido doble: **Lograr todos los objetivos específicos** de la operación y superar el objetivo general que guía todas nuestras acciones: **la satisfacción total de nuestros clientes**. Cada proyecto finalizado con éxito es la prueba de nuestra capacidad para adaptarnos, personalizar soluciones y generar resultados de valor que perduran en el tiempo.
+                    </p>
+                    <div class="mt-8 flex justify-center">
+                         <img src="resources/seguridad-laboral_820x331.jpg" alt="Seguridad Laboral en Proyectos" class="rounded-xl shadow-xl w-full max-w-lg object-cover">
+                         <img src="resources/lideres-industriales.png" alt="Líderes Industriales" class="hidden sm:block rounded-xl shadow-xl w-full max-w-sm object-cover ml-4">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-secondary-gray/5 p-6 rounded-xl shadow-md border-t-4 border-light-gray card-hover">
+                        <span class="text-xs font-semibold uppercase text-primary-red mb-1 block">Seguridad Industrial</span>
+                        <h4 class="text-xl font-bold text-secondary-gray mb-3">Auditoría de Cumplimiento Crítico</h4>
+                        <p class="text-sm text-secondary-gray/80 mb-4">Implementación de un sistema de gestión de seguridad en una planta de manufactura pesada, resultando en una reducción del 40% en accidentes en el primer año.</p>
+                        <a href="#" class="text-primary-red font-medium text-sm hover:underline">Ver Caso de Éxito &rarr;</a>
+                    </div>
+                    <div class="bg-secondary-gray/5 p-6 rounded-xl shadow-md border-t-4 border-light-gray card-hover">
+                        <span class="text-xs font-semibold uppercase text-primary-red mb-1 block">Salud Laboral</span>
+                        <h4 class="text-xl font-bold text-secondary-gray mb-3">Programa de Bienestar Integral y NOM-035</h4>
+                        <p class="text-sm text-secondary-gray/80 mb-4">Desarrollo de una estrategia de salud preventiva para un sector de servicios, mejorando el clima organizacional y reduciendo el ausentismo laboral.</p>
+                        <a href="#" class="text-primary-red font-medium text-sm hover:underline">Ver Caso de Éxito &rarr;</a>
+                    </div>
+                    <div class="bg-secondary-gray/5 p-6 rounded-xl shadow-md border-t-4 border-light-gray card-hover">
+                        <span class="text-xs font-semibold uppercase text-primary-red mb-1 block">Protección Civil</span>
+                        <h4 class="text-xl font-bold text-secondary-gray mb-3">Simulacro y Continuidad Operativa</h4>
+                        <p class="text-sm text-secondary-gray/80 mb-4">Elaboración e implementación de un Plan de Continuidad de Negocio para una infraestructura crítica ante riesgo sísmico.</p>
+                        <a href="#" class="text-primary-red font-medium text-sm hover:underline">Ver Caso de Éxito &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-20 bg-secondary-gray/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-secondary-gray text-center mb-4">Hablemos de tu Proyecto</h2>
+                <div class="w-24 h-1 bg-primary-red mx-auto rounded mb-16"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="bg-white p-8 rounded-xl shadow-xl">
+                        <h3 class="text-2xl font-bold text-primary-red mb-6">Envíanos un Mensaje</h3>
+                        <form id="contacto-form" class="space-y-6"> 
+                            <input type="hidden" name="subject" value="Solicitud de informacion desde su Pagina web">
+                            <input type="hidden" name="from_name" value="Team Contact SISTEC">
+                            <input type="hidden" name="replyMessage" value="Contacto">
+                            <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                            <input type="hidden" name="apikey" value="">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-secondary-gray">Nombre Completo</label>
+                                <input type="text" id="name" name="name" required 
+                                    class="mt-1 block w-full p-3 border border-light-gray rounded-lg focus:ring-primary-red focus:border-primary-red transition duration-150">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-secondary-gray">Correo Electrónico</label>
+                                <input type="email" id="email" name="email" required 
+                                    class="mt-1 block w-full p-3 border border-light-gray rounded-lg focus:ring-primary-red focus:border-primary-red transition duration-150">
+                            </div>
+                            <div>
+                                <label for="company" class="block text-sm font-medium text-secondary-gray">Empresa / Industria</label>
+                                <input type="text" id="company" name="company" 
+                                    class="mt-1 block w-full p-3 border border-light-gray rounded-lg focus:ring-primary-red focus:border-primary-red transition duration-150">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-secondary-gray">Mensaje / Detalle del Servicio</label>
+                                <textarea id="message" name="message" rows="4" required 
+                                    class="mt-1 block w-full p-3 border border-light-gray rounded-lg focus:ring-primary-red focus:border-primary-red transition duration-150"></textarea>
+                            </div>
+                            
+                            <!-- Botón de Envío con ID y Spinner integrados -->
+                            <button type="submit" id="submitButton"
+                                class="w-full flex justify-center py-3 px-4 rounded-lg text-lg font-bold btn-primary">
+                                Enviar Mensaje
+                                <span id="loadingSpinner" class="hidden ml-2 h-5 w-5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="p-8 bg-secondary-gray rounded-xl text-white shadow-xl flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-white mb-6">Detalles de Contacto</h3>
+                        <div class="space-y-6 text-lg">
+                            <p class="flex items-center">
+                                <i data-lucide="mail" class="mr-3 w-5 h-5 text-primary-red"></i>
+                                **info@sistec.com**
+                            </p>
+                            <p class="flex items-center">
+                                <i data-lucide="phone" class="mr-3 w-5 h-5 text-primary-red"></i>
+                                **+52 (56) 3610 8298**
+                            </p>
+                            <p class="flex items-start">
+                                <i data-lucide="map-pin" class="flex-shrink-0 mt-1 mr-3 w-5 h-5 text-primary-red"></i>
+                                **Via José Lopez Portillo, Col. Villa de las Flores, Coacalco de Berriozabal, CP. 55710, Edo. México.**
+                            </p>
+                        </div>
+                        <div class="mt-10">
+                            <h4 class="text-xl font-bold text-primary-red mb-4">Nuestros Pilares:</h4>
+                            <ul class="list-disc list-inside space-y-1 text-sm text-white/90">
+                                <li>Consultoría Experta</li>
+                                <li>Asesoría Estratégica</li>
+                                <li>Capacitación Certificada</li>
+                                <li>Compromiso con la Excelencia</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="mb-2 text-sm text-light-gray">
+                &copy; 2024 SISTEC. Todos los derechos reservados.
+            </p>
+            <div class="flex justify-center space-x-4 text-sm">
+                <a href="#nosotros" class="text-light-gray hover:text-primary-red transition duration-150">Aviso de Privacidad</a>
+                <span class="text-light-gray">|</span>
+                <a href="#soluciones" class="text-light-gray hover:text-primary-red transition duration-150">Términos y Condiciones</a>
+            </div>
+        </div>
+    </footer>
+
+
+    <div id="catalogoModal" class="modal fixed inset-0 z-[100] bg-black bg-opacity-75 flex items-center justify-center p-4 hidden">
+        <div class="modal-content bg-white w-full max-w-4xl max-h-[90vh] rounded-lg shadow-2xl overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center border-b pb-3 mb-4">
+                    <h5 class="text-2xl font-bold text-secondary-gray">Catálogo de Cursos y Acreditación</h5>
+                    <button type="button" data-modal-target="catalogoModal" class="close-modal text-secondary-gray hover:text-primary-red">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <div class="border-b border-light-gray mb-4">
+                    <div class="flex space-x-6 text-lg font-medium">
+                        <button class="tab py-2 px-1 text-secondary-gray active" data-tab-target="cursos-pane">Lista de Cursos</button>
+                        <button class="tab py-2 px-1 text-secondary-gray" data-tab-target="certificacion-pane">Certificación de Agente Capacitador</button>
+                    </div>
+                </div>
+
+                <div id="cursos-pane" class="tab-content">
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-light-gray">
+                            <thead class="bg-secondary-gray/10">
+                                <tr>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-secondary-gray uppercase tracking-wider">No.</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-secondary-gray uppercase tracking-wider">Id</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-secondary-gray uppercase tracking-wider">Tema</th>
+                                    <th class="px-4 py-3 text-left text-sm font-semibold text-secondary-gray uppercase tracking-wider">Duración</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cursosTableBody" class="bg-white divide-y divide-light-gray">
+                                <tr>
+                                    <td colspan="4" class="px-4 py-4 text-center text-secondary-gray/70">Cargando cursos disponibles...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div id="certificacion-pane" class="tab-content hidden">
+                    <h4 class="text-xl font-bold text-dark mb-3 mt-3">Acreditación como Agente Capacitador Externo</h4>
+                    <p class="text-secondary-gray mb-4">Visualiza nuestro registro ante la STPS que avala nuestra experiencia y legalidad.</p>
+                    <div class="w-full h-[600px] border border-light-gray rounded-lg shadow-inner">
+                        <iframe src="resources/Acreditacion_ACE GORG-900526-7C0-003.pdf" style="width: 100%; height: 100%; border: none;"></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sticky bottom-0 bg-white p-6 border-t flex justify-end space-x-4">
+                <button type="button" data-modal-target="cotizacionModal" class="open-modal btn-primary text-md font-bold hover:bg-secondary-gray/80">
+                    Cotizar
+                </button>
+                <a href="https://drive.google.com/uc?export=download&id=1RvqIhulCbrtBRxNwGVIzfTjA5nP3d47M" target="_blank" class="btn-primary bg-secondary-gray hover:bg-secondary-gray/80 text-md font-bold">
+                    Descargar Catálogo
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="cotizacionModal" class="modal fixed inset-0 z-[100] bg-black bg-opacity-75 flex items-center justify-center p-4 hidden">
+        <div class="modal-content bg-white w-full max-w-lg rounded-lg shadow-2xl">
+            <div class="p-6">
+                <div class="flex justify-between items-center border-b pb-3 mb-4">
+                    <h5 class="text-2xl font-bold text-primary-red">Solicitud de Cotización</h5>
+                    <button type="button" data-modal-target="cotizacionModal" class="close-modal text-secondary-gray hover:text-primary-red">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <p class="text-secondary-gray mb-4">Por favor, complete el formulario para solicitar una cotización específica de curso o servicio.</p>
+                <form id="cotizacion-form" class="space-y-4">
+                    <input type="hidden" name="subject" value="Solicitud de Cotizacion de productos y/o Servicios">
+                    <input type="hidden" name="from_name" value="Team Contact SISTEC">
+                    <input type="hidden" name="replyMessage" value="Cotización">
+                    <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                    <input type="hidden" name="apikey" value="">
+
+                    <div>
+                        <label for="cotizar-name" class="block text-sm font-medium text-secondary-gray">Nombre Completo</label>
+                        <input type="text" id="cotizar-name" name="name" required class="mt-1 block w-full p-3 border border-light-gray rounded-md focus:ring-primary-red focus:border-primary-red">
+                    </div>
+                    <div>
+                        <label for="cotizar-email" class="block text-sm font-medium text-secondary-gray">Correo Electrónico</label>
+                        <input type="email" id="cotizar-email" name="email" required class="mt-1 block w-full p-3 border border-light-gray rounded-md focus:ring-primary-red focus:border-primary-red">
+                    </div>
+                    <div>
+                        <label for="cotizar-company" class="block text-sm font-medium text-secondary-gray">Empresa / Razón Social</label>
+                        <input type="text" id="cotizar-company" name="company" class="mt-1 block w-full p-3 border border-light-gray rounded-md focus:ring-primary-red focus:border-primary-red">
+                    </div>
+                    <div>
+                        <label for="cotizar-detalle" class="block text-sm font-medium text-secondary-gray">Detalle de la Solicitud (Especificar curso, servicio o producto)</label>
+                        <textarea id="cotizar-detalle" name="detalle" rows="4" required class="mt-1 block w-full p-3 border border-light-gray rounded-md focus:ring-primary-red focus:border-primary-red"></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full text-lg font-bold">Enviar Solicitud de Cotización</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializar Lucide icons
+        lucide.createIcons();
+
+        /* ------------------------------------------------------------------
+        1. LÓGICA DE MODALES Y PESTAÑAS
+        ------------------------------------------------------------------ */
+        const modals = document.querySelectorAll('.modal');
+        const openModalButtons = document.querySelectorAll('.open-modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const tabs = document.querySelectorAll('.tab');
+        
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.querySelector('.modal-content').style.transform = 'translateY(0)';
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.querySelector('.modal-content').style.transform = 'translateY(-50px)';
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        openModalButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-modal-target');
+                if (btn.closest('.modal')) closeModal(btn.closest('.modal').id);
+                openModal(id);
+            });
+        });
+
+        closeModalButtons.forEach(btn => {
+            btn.addEventListener('click', () => closeModal(btn.getAttribute('data-modal-target')));
+        });
+
+        modals.forEach(modal => {
+            modal.addEventListener('click', e => { 
+                if (e.target === modal) closeModal(modal.id); 
+            });
+        });
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetPaneId = tab.getAttribute('data-tab-target');
+                const parentModal = tab.closest('.modal');
+                parentModal.querySelectorAll('.tab-content').forEach(p => p.classList.add('hidden'));
+                parentModal.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.getElementById(targetPaneId).classList.remove('hidden');
+                tab.classList.add('active');
+            });
+        });
+
+
+        /* ------------------------------------------------------------------
+        2. CARGA DE JSON PARA TABLA DE CURSOS
+        ------------------------------------------------------------------ */
+        const tableBody = document.getElementById('cursosTableBody');
+        const jsonPath = 'resources/cursos.json';
+
+        fetch(jsonPath)
+            .then(r => {
+                if (!r.ok) throw new Error("No se pudo cargar el archivo JSON");
+                return r.json();
+            })
+            .then(data => {
+                tableBody.innerHTML = '';
+                data.forEach(curso => {
+                    const tr = document.createElement('tr');
+                    tr.classList.add('hover:bg-primary-red/5');
+                    tr.innerHTML = `
+                        <td class="px-4 py-3 text-sm text-secondary-gray">${curso["No."]}</td>
+                        <td class="px-4 py-3 text-sm font-medium text-dark">${curso.Id}</td>
+                        <td class="px-4 py-3 text-sm text-secondary-gray">${curso.Tema}</td>
+                        <td class="px-4 py-3 text-sm text-secondary-gray">${curso.Duracion}</td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            })
+            .catch(error => {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="px-4 py-4 text-center text-red-600 font-semibold">
+                            Error al cargar datos: ${error.message}
+                        </td>
+                    </tr>`;
+            });
+
+
+        /* ------------------------------------------------------------------
+        3. ENVÍO REAL DE FORMULARIOS CON WEB3FORMS
+        ------------------------------------------------------------------ */
+        const WEB3FORMS_KEY = "6b1634ce-ade6-4231-9683-0dff68420d60";
+
+        async function submitToWeb3Forms(form) {
+            const submitBtn = form.querySelector("button[type='submit']");
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+            formData.append("access_key", WEB3FORMS_KEY);
+
+            try {
+                const response = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    showAlertModal(
+                        "success",
+                        "¡Mensaje Enviado!",
+                        "Tu información fue enviada con éxito. En breve nos pondremos en contacto contigo."
+                    );
+
+                    form.reset();
+                } else {
+                    throw new Error(result.message || "Error desconocido");
+                }
+
+            } catch (error) {
+                showAlertModal(
+                    "error",
+                    "Error al Enviar",
+                    "Ocurrió un problema al enviar tu mensaje: " + error.message
+                );
+            }
+
+            submitBtn.disabled = false;
+        }
+
+        document.getElementById('contacto-form')
+            .addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitToWeb3Forms(this);
+            });
+
+        document.getElementById('cotizacion-form')
+            .addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitToWeb3Forms(this);
+
+                const modalId = this.closest('.modal').id;
+                setTimeout(() => closeModal(modalId), 1200);
+            });
+
+
+        /* ------------------------------------------------------------------
+        4. MENÚ RESPONSIVE
+        ------------------------------------------------------------------ */
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('mobile-nav-open');
+        });
+
+
+        /* ------------------------------------------------------------------
+        5. SMOOTH SCROLL
+        ------------------------------------------------------------------ */
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const section = document.querySelector(this.getAttribute('href'));
+                if (!section) return;
+                e.preventDefault();
+                section.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+
+        /* ------------------------------------------------------------------
+        6. MODAL GLOBAL (ÉXITO / ERROR)
+        ------------------------------------------------------------------ */
+        function showAlertModal(type, title, message) {
+            const modal = document.getElementById("formAlertModal");
+            const icon = document.getElementById("alertIcon");
+            const titleBox = document.getElementById("alertTitle");
+            const messageBox = document.getElementById("alertMessage");
+
+            icon.innerHTML = type === "success"
+                ? `<i data-lucide="check-circle" class="text-green-500 w-20 h-20"></i>`
+                : `<i data-lucide="x-circle" class="text-red-500 w-20 h-20"></i>`;
+
+            lucide.createIcons();
+
+            titleBox.textContent = title;
+            messageBox.textContent = message;
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        /* ---- cierre del modal global ---- */
+        const alertModal = document.getElementById("formAlertModal");
+        const alertCloseBtn = document.getElementById("alertCloseBtn");
+
+        // Cierra al presionar botón
+        alertCloseBtn.addEventListener("click", () => {
+            alertModal.classList.add("hidden");
+        });
+
+        // Cierra al hacer clic fuera del contenido
+        alertModal.addEventListener("click", (e) => {
+            if (e.target === alertModal) {
+                alertModal.classList.add("hidden");
+            }
+        });
+
+    </script>
+
+
+</body>
+</html>

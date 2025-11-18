@@ -1,0 +1,158 @@
+[
+  {
+    "No.": 1,
+    "Id": "NOM-031_16H_1",
+    "Tema": "NOM-031-STPS-2011, CONSTRUCCIÓN-CONDICIONES DE SEGURIDAD Y SALUD EN EL TRABAJO",
+    "Duracion": "16 Horas"
+  },
+  {
+    "No.": 2,
+    "Id": "NORMA O_8H_2",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-009-STPS-2011, CONDICIONES DE SEGURIDAD PARA REALIZAR TRABAJOS EN ALTURA.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 3,
+    "Id": "NORMA O_8H_3",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-027-STPS-2008, ACTIVIDADES DE SOLDADURA Y CORTE-CONDICIONES DE SEGURIDAD E HIGIENE.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 4,
+    "Id": "NORMA O_8H_4",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-029-STPS-2011, MANTENIMIENTO DE LAS INSTALACIONES ELÉCTRICAS EN LOS CENTROS DE TRABAJO-CONDICIONES DE SEGURIDAD.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 5,
+    "Id": "NOM-033_8H_5",
+    "Tema": "NOM-033-STPS-2015, CONDICIONES DE SEGURIDAD PARA REALIZAR TRABAJOS EN ESPACIOS CONFINADOS.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 6,
+    "Id": "NORMA O_8H_6",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-005-STPS-1998, RELATIVA A LAS CONDICIONES DE SEGURIDAD E HIGIENE EN LOS CENTROS DE TRABAJO PARA EL MANEJO, TRANSPORTE Y ALMACENAMIENTO DE SUSTANCIAS QUÍMICAS PELIGROSAS.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 7,
+    "Id": "NORMA O_8H_7",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-017-STPS-2008, EQUIPO DE PROTECCIÓN PERSONAL-SELECCIÓN, USO Y MANEJO EN LOS CENTROS DE TRABAJO.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 8,
+    "Id": "NORMA O_8H_8",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-018-STPS-2015, SISTEMA ARMONIZADO PARA LA IDENTIFICACIÓN Y COMUNICACIÓN DE PELIGROS Y RIESGOS POR SUSTANCIAS QUÍMICAS PELIGROSAS EN LOS CENTROS DE TRABAJO.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 9,
+    "Id": "NORMA O_4H_9",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-019-STPS-2011, CONSTITUCIÓN, INTEGRACIÓN, ORGANIZACIÓN Y FUNCIONAMIENTO DE LAS COMISIONES DE SEGURIDAD E HIGIENE.",
+    "Duracion": "4 Horas"
+  },
+  {
+    "No.": 10,
+    "Id": "NORMA O_16H_10",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-030-STPS-2009, SERVICIOS PREVENTIVOS DE SEGURIDAD Y SALUD EN EL TRABAJO FUNCIONES Y ACTIVIDADES.",
+    "Duracion": "16 Horas"
+  },
+  {
+    "No.": 11,
+    "Id": "MULTIBR_16H_11",
+    "Tema": "MULTIBRIGADAS DE EMERGENCIAS",
+    "Duracion": "16 Horas"
+  },
+  {
+    "No.": 12,
+    "Id": "OPERACI_4H_12",
+    "Tema": "OPERACIÓN SEGURA DE MONTACARGAS",
+    "Duracion": "4 Horas"
+  },
+  {
+    "No.": 13,
+    "Id": "NORMA O_8H_13",
+    "Tema": "NORMA OFICIAL MEXICANA NOM-002-STPS-2010, CONDICIONES DE SEGURIDAD-PREVENCIÓN Y PROTECCIÓN CONTRA INCENDIOS EN LOS CENTROS DE TRABAJO.",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 14,
+    "Id": "MANIOBR_16H_14",
+    "Tema": "MANIOBRAS E IZAJES SIMPES Y CRÍTICOS",
+    "Duracion": "16 Horas"
+  },
+  {
+    "No.": 15,
+    "Id": "ARMADO _8H_15",
+    "Tema": "ARMADO DE ANDAMIOS TUBULARES Y MULTIDIRECCIONALES",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 16,
+    "Id": "BRIGADA_8H_16",
+    "Tema": "BRIGADA DE COMBATE CONTRA INCENDIOS",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 17,
+    "Id": "BRIGADA_8H_17",
+    "Tema": "BRIGADA DE EVACUACIÓN",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 18,
+    "Id": "BRIGADA_8H_18",
+    "Tema": "BRIGADA DE BÚSQUEDA Y RESCATE",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 19,
+    "Id": "BRIGADA_8H_19",
+    "Tema": "BRIGADA DE PRIMEROS AUXILIOS",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 20,
+    "Id": "SUPERVI_24H_20",
+    "Tema": "SUPERVISOR DE SEGURIDAD E HIGIENE",
+    "Duracion": "24 Horas"
+  },
+  {
+    "No.": 21,
+    "Id": "TRABAJO_8H_21",
+    "Tema": "TRABAJOS CON HERRAMIENTA DE PODER",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 22,
+    "Id": "OPERACI_8H_22",
+    "Tema": "OPERACIÓN SEGURA DE PLATAFORMAS DE ELEVACION",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 23,
+    "Id": "SEGURID_4H_23",
+    "Tema": "SEGURIDAD VIAL Y TRANSITO DENTRO DE OBRA",
+    "Duracion": "4 Horas"
+  },
+  {
+    "No.": 24,
+    "Id": "OPERECI_8H_24",
+    "Tema": "OPERECION SEGURA DE HERRAMIENTAS ROTATORIAS",
+    "Duracion": "8 Horas"
+  },
+  {
+    "No.": 25,
+    "Id": "BLOQUEO_16H_25",
+    "Tema": "BLOQUEO CANDADEO Y ETIQUETADO",
+    "Duracion": "16 Horas"
+  },
+  {
+    "No.": 26,
+    "Id": "ENSAMBL_8H_26",
+    "Tema": "ENSAMBLE E INSTALACIONES DE RACKS",
+    "Duracion": "8 Horas"
+  }
+]
